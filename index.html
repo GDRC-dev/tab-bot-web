@@ -3,163 +3,293 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tab-bot | El bot definitivo de retos</title>
+    <title>Tab-bot v2.0 | La Nueva Era</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
         :root {
-            --bg-color: #0b0f19;
-            --card-bg: #151b2b;
-            --accent: #5865F2;
-            --accent-hover: #4752C4;
-            --text-main: #ffffff;
-            --text-muted: #a0a6b1;
-            --gold: #FFD700;
+            --bg-dark: #1e1f22;
+            --bg-card: #2b2d31;
+            --primary: #5865F2;
+            --primary-hover: #4752c4;
+            --kofi-color: #FF5E5B;
+            --kofi-hover: #e04845;
+            --text-main: #f2f3f5;
+            --text-muted: #b5bac1;
         }
-        body {
+
+        * {
             margin: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
             color: var(--text-main);
             line-height: 1.6;
+            scroll-behavior: smooth;
         }
+
+        /* Navegación */
         nav {
-            background-color: var(--card-bg);
-            padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid #20283d;
+            padding: 20px 10%;
+            background-color: rgba(30, 31, 34, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #3f4147;
         }
-        .logo { font-size: 1.5rem; font-weight: bold; color: var(--text-main); text-decoration: none;}
-        .logo span { color: var(--accent); }
-        header {
-            text-align: center;
-            padding: 5rem 2rem;
-            background: linear-gradient(180deg, #151b2b 0%, #0b0f19 100%);
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
         }
-        header h1 { font-size: 3rem; margin-bottom: 10px; }
-        header p { font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 30px auto; }
-        .btn {
-            display: inline-block;
-            background-color: var(--accent);
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-join {
+            background-color: var(--primary);
             color: white;
-            padding: 12px 24px;
+            padding: 10px 24px;
             border-radius: 8px;
             text-decoration: none;
-            font-weight: bold;
-            transition: background 0.3s;
-            margin: 5px;
+            font-weight: 600;
+            transition: background 0.3s ease;
         }
-        .btn:hover { background-color: var(--accent-hover); }
-        .btn-gold { background-color: var(--gold); color: #000; }
-        .btn-gold:hover { background-color: #e6c200; }
+
+        .btn-join:hover { background-color: var(--primary-hover); }
+
+        .btn-kofi {
+            background-color: var(--kofi-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .btn-kofi:hover { background-color: var(--kofi-hover); }
+
+        /* Hero Section */
+        header {
+            padding: 180px 10% 120px;
+            text-align: center;
+            background: radial-gradient(circle at center, #2b2d31 0%, #1e1f22 100%);
+        }
+
+        .badge {
+            background-color: rgba(88, 101, 242, 0.2);
+            color: #7289da;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        header h1 span { color: var(--primary); }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        /* Features */
+        .features { padding: 80px 10%; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 60px; }
         
-        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
         .card {
-            background-color: var(--card-bg);
-            padding: 20px;
-            border-radius: 12px;
-            border: 1px solid #20283d;
+            background-color: var(--bg-card);
+            padding: 40px 30px;
+            border-radius: 16px;
+            border: 1px solid #3f4147;
+            transition: transform 0.3s ease, border-color 0.3s ease;
         }
-        .card h3 { color: var(--accent); margin-top: 0; }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .card-icon { font-size: 40px; margin-bottom: 20px; }
+        .card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Legal / TOS (Requisito de Discord) */
+        .legal-section {
+            padding: 80px 10%;
+            background-color: #111214;
+            border-top: 1px solid #3f4147;
+            border-bottom: 1px solid #3f4147;
+        }
+
+        .legal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .legal-card {
+            background-color: var(--bg-dark);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .legal-card h3 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legal-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Call to Action Final */
+        .cta-footer {
+            text-align: center;
+            padding: 80px 10%;
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .cta-footer h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .cta-footer p { margin-bottom: 30px; font-size: 1.1rem; opacity: 0.9; }
         
-        /* Secciones legales ocultas por defecto */
-        .legal-section { display: none; background-color: var(--card-bg); padding: 30px; border-radius: 12px; margin-top: 20px; }
-        .legal-section.active { display: block; }
-        
-        footer { text-align: center; padding: 2rem; color: var(--text-muted); margin-top: 40px; border-top: 1px solid #20283d;}
-        
-        .nav-links a { color: var(--text-muted); text-decoration: none; margin-left: 20px; cursor: pointer;}
-        .nav-links a:hover { color: var(--text-main); }
+        .cta-footer .btn-join {
+            background-color: white;
+            color: var(--primary);
+        }
+        .cta-footer .btn-join:hover { background-color: #f2f3f5; }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #111214;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Oculta botones en móviles para limpieza, o ajusta a tu gusto */
+            .legal-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
 
     <nav>
-        <a href="#" class="logo" onclick="showSection('home')">Tab<span>bot</span></a>
+        <a href="#" class="logo">🤖 Tab-bot</a>
         <div class="nav-links">
-            <a onclick="showSection('home')">Inicio</a>
-            <a onclick="showSection('tos')">Términos</a>
-            <a onclick="showSection('privacy')">Privacidad</a>
+            <a href="https://ko-fi.com/snapgdrc" target="_blank" class="btn-kofi">☕ Apoyar en Ko-fi</a>
+            <a href="#discord" class="btn-join">Entrar al Servidor</a>
         </div>
     </nav>
 
-    <div id="home" class="active">
-        <header>
-            <h1>Sube de nivel tu servidor con <span>Tab-bot</span></h1>
-            <p>El sistema definitivo de misiones diarias, economía, perfiles personalizables y tablas de clasificación competitivas.</p>
-            
-            <!-- REEMPLAZA EL ENLACE DEL BOTÓN CON TU ENLACE DE INVITACIÓN DE DISCORD -->
-            <a href="https://discord.com/oauth2/authorize?client_id=1393343688419053729" class="btn">Invitar a Discord</a>
-            
-            <!-- REEMPLAZA EL ENLACE CON TU PAYPAL.ME O KO-FI -->
-            <a href="https://ko-fi.com/gdrc_" target="_blank" class="btn btn-gold">☕ Apoyar el proyecto (Donar)</a>
-        </header>
+    <header>
+        <div class="badge">🚀 Versión 2.0 ya disponible</div>
+        <h1>El sistema definitivo de <span>Competitividad y Economía</span></h1>
+        <p>Transformamos la experiencia del servidor con Ligas Dinámicas, Misiones Diarias, una Tienda interactiva y un motor de Retos PvP totalmente automatizado.</p>
+        <a href="#discord" class="btn-join" style="padding: 15px 32px; font-size: 1.1rem;">Empieza a jugar ahora</a>
+    </header>
 
-        <div class="container">
-            <h2>Características Principales</h2>
-            <div class="grid">
-                <div class="card">
-                    <h3>🎯 Misiones Diarias</h3>
-                    <p>Fomenta la actividad en tu servidor con 3 misiones aleatorias cada día. Premia a los usuarios por chatear, usar voz o enviar emojis.</p>
-                </div>
-                <div class="card">
-                    <h3>🏆 Temporadas Competitivas</h3>
-                    <p>Tablas de clasificación (Leaderboards) que se reinician automáticamente cada mes, entregando roles exclusivos a los ganadores.</p>
-                </div>
-                <div class="card">
-                    <h3>🎨 Perfiles Personalizados</h3>
-                    <p>Tarjetas de jugador únicas donde los usuarios pueden presumir su racha, sus puntos y un banner personalizado en tiempo real.</p>
-                </div>
+    <section class="features">
+        <h2 class="section-title">¿Qué hace único a Tab-bot?</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">⚔</div>
+                <h3>Sistema de Retos</h3>
+                <p>Desafía a otros usuarios en tus juegos favoritos. Los admins verifican los resultados y Tab-bot se encarga de transferir los puntos. ¿Perdiste? ¡Exige una revancha forzada desde el panel!</p>
             </div>
-            
-            <div class="card" style="margin-top: 40px; text-align: center; border-color: var(--gold);">
-                <h3 style="color: var(--gold);">🚧 Panel de Control Web (Próximamente)</h3>
-                <p>Estamos trabajando en un dashboard donde podrás iniciar sesión con Discord, editar el banner de tu tarjeta de jugador y configurar las reglas del servidor directamente desde el navegador. ¡Espéralo pronto!</p>
+            <div class="card">
+                <div class="card-icon">🏆</div>
+                <h3>Ligas y Temporadas</h3>
+                <p>Sube de Bronce a Diamante acumulando puntos. Al finalizar el mes, Tab-bot corona a los campeones, reparte los roles VIP y aplica un Soft-Reset para la nueva temporada.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">💰</div>
+                <h3>Economía Viva</h3>
+                <p>Gana dinero pasivamente por chatear, trabaja cada hora o arriésgate a robar a otros. Gasta tu fortuna en roles temporales o escudos protectores en la tienda del servidor.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📜</div>
+                <h3>Misiones Diarias</h3>
+                <p>Mantén tu racha estilo Duolingo completando tareas diarias. El jugador con la mayor constancia será coronado como el "Rey de la Racha" a final de mes.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📢</div>
+                <h3>Eventos y Torneos</h3>
+                <p>Participa en torneos oficiales anunciados por el staff. Compite por el podio y recibe montañas de puntos, monedas y medallas de forma totalmente automática.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚙️</div>
+                <h3>Paneles Interactivos</h3>
+                <p>Adiós a los comandos aburridos. Tab-bot utiliza botones, menús desplegables y modales UI para una experiencia moderna. ¡Administrar tu perfil o comprar en la tienda nunca fue tan fácil!</p>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- TÉRMINOS DE SERVICIO (Requisito de Discord) -->
-    <div id="tos" class="container legal-section">
-        <h2>Términos de Servicio (Terms of Service)</h2>
-        <p>Última actualización: 25 de Agosto de 2026</p>
-        <p>Al invitar a Tabot a tu servidor de Discord, aceptas los siguientes términos:</p>
-        <ul>
-            <li><strong>Uso Aceptable:</strong> El bot no debe ser utilizado para hacer spam, abusar de la API de Discord o promover conductas que violen los Términos de Servicio de Discord.</li>
-            <li><strong>Disponibilidad:</strong> Tab-bot es un proyecto en desarrollo continuo. No garantizamos un 100% de tiempo de actividad (uptime) y el servicio puede ser interrumpido para mantenimiento.</li>
-            <li><strong>Administración:</strong> Los administradores del bot se reservan el derecho de bloquear el acceso al bot a cualquier servidor o usuario que abuse del sistema de puntos o misiones.</li>
-            <li><strong>Donaciones:</strong> Las donaciones son completamente voluntarias para apoyar los costos de alojamiento y desarrollo. No son reembolsables.</li>
-        </ul>
-    </div>
+    <!-- Sección requerida para la verificación de Discord -->
+    <section id="legal" class="legal-section">
+        <h2 class="section-title" style="font-size: 2rem; margin-bottom: 40px;">Transparencia y Legalidad</h2>
+        <div class="legal-grid">
+            <div class="legal-card">
+                <h3>📜 Términos de Servicio (TOS)</h3>
+                <p>Al invitar o interactuar con Tab-bot, aceptas el uso de sus comandos para fines de entretenimiento y gestión de comunidades. El abuso de vulnerabilidades, farmeo ilícito de economía o uso del bot para romper las directrices de Discord resultará en la denegación permanente del servicio. El bot se ofrece "tal cual" sin garantías de tiempo de actividad ininterrumpido.</p>
+            </div>
+            <div class="legal-card">
+                <h3>🔒 Política de Privacidad</h3>
+                <p>Cumpliendo estrictamente con los Términos para Desarrolladores de Discord, <strong>Tab-bot NO lee ni almacena el contenido de tus mensajes</strong>. El bot únicamente recopila y almacena tu ID de Discord de forma segura para gestionar tus balances de economía, inventario, progreso de misiones y estadísticas de los rankings. Ningún dato personal es compartido con terceros.</p>
+            </div>
+        </div>
+    </section>
 
-    <!-- POLÍTICA DE PRIVACIDAD (Requisito de Discord) -->
-    <div id="privacy" class="container legal-section">
-        <h2>Política de Privacidad (Privacy Policy)</h2>
-        <p>Última actualización: 25 de Agosto de 2026</p>
-        <p>En Tab-bot valoramos tu privacidad. Esta política explica qué datos recopilamos y por qué.</p>
-        <ul>
-            <li><strong>Datos Recopilados:</strong> Solo almacenamos la ID pública de tu cuenta de Discord, la ID del servidor, los puntos acumulados, la racha de misiones y configuraciones estéticas (como el color hexadecimal de tu perfil).</li>
-            <li><strong>Contenido de los mensajes:</strong> Tab-bot <strong>NO</strong> lee, almacena ni guarda el contenido de tus mensajes personales. El bot solo usa un contador temporal en memoria RAM para verificar si completaste las misiones (ej. saludar o enviar emojis).</li>
-            <li><strong>Uso de la Información:</strong> Los datos se usan exclusivamente para el funcionamiento de las tablas de clasificación y los perfiles de los usuarios dentro de cada servidor.</li>
-            <li><strong>Eliminación de Datos:</strong> Si deseas que tus datos sean eliminados, un administrador de tu servidor puede reiniciar tus puntos a cero o puedes contactar al desarrollador.</li>
-        </ul>
-    </div>
+    <section class="cta-footer">
+        <h2>¿Listo para llegar al Top 1?</h2>
+        <p>Únete a nuestra comunidad, reclama tus misiones de hoy y empieza a escalar en el ranking global.</p>
+        <a href="#discord" class="btn-join" style="padding: 15px 32px; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">Unirse a la Batalla</a>
+    </section>
 
     <footer>
-        <p>&copy; 2026 Tab-bot Development. Creado para la comunidad.</p>
+        <p>&copy; 2026 Tab-bot. Desarrollado con 💻 y mucha cafeína en Neiva, Colombia.</p>
     </footer>
 
-    <script>
-        // Pequeño script para cambiar entre inicio, términos y privacidad sin recargar la página
-        function showSection(sectionId) {
-            document.getElementById('home').style.display = 'none';
-            document.getElementById('tos').style.display = 'none';
-            document.getElementById('privacy').style.display = 'none';
-            
-            document.getElementById(sectionId).style.display = 'block';
-            window.scrollTo(0, 0);
-        }
-    </script>
 </body>
 </html>
